@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>ТапКап</title>
+<style>
+  /* ===== БАЗА ===== */
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; }
+  body {
+    font-family:'Segoe UI', Roboto, sans-serif;
+    background:#1b1410; /* тёмный кофейный фон из нашего макета */
+    color:#f5ead8; min-height:100vh;
+    overscroll-behavior:none;
+  }
+  .screen { display:none; padding:16px 16px 90px; max-width:480px; margin:0 auto; }
+  .screen.active { display:block; }
+
+  /* ===== ЭКРАН ТАПА ===== */
+  #topbar { display:flex; justify-content:space-between; align-items:center; padding:14px 0; }
+  .fund-chip { background:#2a2018; border:1px solid #4a3620; border-radius:14px; padding:6px 12px; font-size:12px; color:#e8c37a; }
+  .fund-chip b { color:#ffd98a; }
+  .fund-bar { height:4px; background:#3a2c1e; border-radius:2px; margin-top:4px; width:120px; }
+  .fund-bar > div { height:100%; background:linear-gradient(90deg,#e8a020,#ffd166); border-radius:2px; width:0%; }
+
+  .coins-line { text-align:center; margin-top:4px; }
+  .coins-line .num { font-size:34px; font-weight:800; color:#ffd166; }
+  .coins-line .ico { font-size:20px; }
+
+  .tapzone { position:relative; height:340px; display:flex; align-items:center; justify-content:center; }
+  .coin {
+    width:230px; height:230px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #ffe08a, #e8a020 55%, #a06a10 100%);
+    box-shadow:0 10px 30px rgba(0,0,0,.5), inset 0 -8px 20px rgba(120,70,0,.55), inset 0 8px 14px rgba(255,240,190,.65);
+    display:flex; align-items:center; justify-content:center;
+    border:8px solid #c68a12;
+    transition:transform .06s;
+  }
+  .coin:active { transform:scale(.95); }
+  .coin .inner { width:78%; height:78%; border-radius:50%; border:3px dashed rgba(120,70,0,.6);
+    display:flex; align-items:center; justify-content:center; font-size:76px; }
+
+  .energy-line { display:flex; align-items:center; gap:8px; justify-content:center; font-size:14px; color:#d8c8a8; }
+  .energy-bar { width:180px; height:8px; background:#3a2c1e; border-radius:4px; overflow:hidden; }
+  .energy-bar > div { height:100%; background:#7ac74f; border-radius:4px; }
+
+  .boost-wrap { text-align:center; margin-top:14px; }
+  .boost-btn {
+    background:linear-gradient(180deg,#ff8a3c,#e8641a); border:none; color:#fff;
+    font-weight:700; font-size:15px; padding:12px 26px; border-radius:14px;
+    box-shadow:0 4px 0 #a84a10;
+  }
+  .boost-btn:disabled { opacity:.5; }
+  .boost-note { font-size:11px; color:#c8b898; margin-top:4px; }
+
+  /* летящие "+N" и кольца */
+  .float { position:absolute; font-weight:800; color:#ffd166; font-size:22px; pointer-events:none; animation:floatUp .9s ease-out forwards; text-shadow:0 2px 4px rgba(0,0,0,.6); }
+  .ring { position:absolute; width:60px; height:60px; border:3px solid rgba(255,209,102,.7); border-radius:50%; pointer-events:none; animation:ringOut .6s ease-out forwards; }
+  .minicoin { position:absolute; font-size:18px; pointer-events:none; animation:floatUp .8s ease-out forwards; }
+  @keyframes floatUp { 0%{opacity:1; transform:translateY(0);} 100%{opacity:0; transform:translateY(-70px);} }
+  @keyframes ringOut { 0%{transform:scale(.4); opacity:.9;} 100%{transform:scale(2.6); opacity:0;} }
+
+  /* ===== ПРОЧЕЕ ===== */
+  h2 { font-size:18px; margin:10px 0 12px; color:#ffd98a; }
+  .biz-card { background:#2a2018; border:1px solid #4a3620; border-radius:16px; padding:14px; margin-bottom:12px; display:flex; gap:12px; align-items:center; }
+  .biz-ava { font-size:34px; width:56px; height:56px; background:#3a2c1e; border-radius:14px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .biz-info { flex:1; }
+  .biz-name { font-weight:700; font-size:15px; }
+  .biz-sub { font-size:12px; color:#c8b898; margin:3px 0; }
+  .up-btn { background:linear-gradient(180deg,#7ac74f,#5a9a35); border:none; color:#fff; font-weight:700; font-size:12px; padding:8px 12px; border-radius:10px; box-shadow:0 3px 0 #3a6a20; }
+  .up-btn:disabled { opacity:.45; box-shadow:none; }
+  .fund-big { background:#2a2018; border:1px solid #4a3620; border-radius:16px; padding:16px; }
+  .fund-big .bar { height:12px; background:#3a2c1e; border-radius:6px; margin:10px 0; overflow:hidden; }
+  .fund-big .bar > div { height:100%; background:linear-gradient(90deg,#e8a020,#ffd166); border-radius:6px; }
+  .row { display:flex; justify-content:space-between; font-size:13px; color:#d8c8a8; margin:4px 0; }
+  .top-row { display:flex; align-items:center; gap:10px; background:#2a2018; border:1px solid #4a3620; border-radius:12px; padding:10px 12px; margin-bottom:8px; }
+  .top-row .place { font-weight:800; color:#ffd166; width:24px; }
+  .me-card { background:#2a2018; border:1px solid #4a3620; border-radius:16px; padding:16px; }
+
+  /* ===== НАВИГАЦИЯ ===== */
+  nav { position:fixed; bottom:0; left:0; right:0; max-width:480px; margin:0 auto;
+    background:#241a12; border-top:1px solid #4a3620; display:flex; padding:6px 0 10px; }
+  nav button { flex:1; background:none; border:none; color:#a89878; font-size:10px; display:flex; flex-direction:column; align-items:center; gap:3px; }
+  nav button .ic { font-size:20px; }
+  nav button.active { color:#ffd166; }
+</style>
+</head>
+<body>
+
+<!-- ===== ЭКРАН: ТАП ===== -->
+<div class="screen active" id="scr-tap">
+  <div id="topbar">
+    <div class="fund-chip">Фонд сезона: <b id="fundShort">0</b> 🪙<div class="fund-bar"><div id="fundBar"></div></div></div>
+    <div class="fund-chip">⏳ 3 дня до выплат</div>
+  </div>
+  <div class="coins-line"><span class="num" id="coinsNum">0</span> <span class="ico">🪙</span></div>
+  <div class="tapzone" id="tapzone">
+    <div class="coin" id="coin"><div class="inner">📈</div></div>
+  </div>
+  <div class="energy-line">⚡ <div class="energy-bar"><div id="energyBar"></div></div> <span id="energyTxt">500/500</span></div>
+  <div class="boost-wrap">
+    <button class="boost-btn" id="boostBtn">🔥 Буст ×2 — запустить</button>
+    <div class="boost-note" id="boostNote">Удваивает доход на 2 минуты</div>
+  </div>
+</div>
+
+<!-- ===== ЭКРАН: БИЗНЕС ===== -->
+<div class="screen" id="scr-biz">
+  <h2>Мои бизнесы</h2>
+  <div id="bizList"></div>
+</div>
+
+<!-- ===== ЭКРАН: ФОНД ===== -->
+<div class="screen" id="scr-fund">
+  <h2>Фонд сезона</h2>
+  <div class="fund-big">
+    <div class="row"><span>Накоплено в фонде</span><b id="fundBig" style="color:#ffd166">0 🪙</b></div>
+    <div class="bar"><div id="fundBar2"></div></div>
+    <div class="row"><span>Цель сезона</span><b>1 000 000 🪙</b></div>
+    <div class="row"><span>Доля в фонде</span><b id="sharePct">0%</b></div>
+    <div class="row"><span>Выплаты</span><b>через 3 дня</b></div>
+  </div>
+  <p style="font-size:12px;color:#c8b898;margin-top:12px">
+    10% от каждого тапа и дохода твоих бизнесов идёт в общий фонд. В конце сезона фонд делится между игроками пропорционально вкладу.
+  </p>
+</div>
+
+<!-- ===== ЭКРАН: ТОП ===== -->
+<div class="screen" id="scr-top">
+  <h2>Топ игроков сезона</h2>
+  <div id="topList"></div>
+  <p style="font-size:11px;color:#a89878">Демо-данные: настоящий топ подключим вместе с сервером.</p>
+</div>
+
+<!-- ===== ЭКРАН: Я ===== -->
+<div class="screen" id="scr-me">
+  <h2>Профиль</h2>
+  <div class="me-card">
+    <div style="font-size:40px">🐻</div>
+    <div style="font-weight:700;font-size:17px;margin-top:6px" id="meName">Игрок</div>
+    <div class="row" style="margin-top:10px"><span>Всего монет</span><b id="meCoins" style="color:#ffd166">0</b></div>
+    <div class="row"><span>Доход в секунду</span><b id="meIncome">0</b></div>
+    <div class="row"><span>Вклад в фонд</span><b id="meFund">0</b></div>
+  </div>
+</div>
+
+<!-- ===== НАВИГАЦИЯ ===== -->
+<nav>
+  <button data-scr="tap" class="active"><span class="ic">👆</span>Тап</button>
+  <button data-scr="biz"><span class="ic">🏪</span>Бизнес</button>
+  <button data-scr="fund"><span class="ic">🏦</span>Фонд</button>
+  <button data-scr="top"><span class="ic">🏆</span>Топ</button>
+  <button data-scr="me"><span class="ic">👤</span>Я</button>
+</nav>
+
+<script>
+/* ============ СОСТОЯНИЕ ИГРЫ ============ */
+const state = {
+  coins: 0,          // монеты игрока
+  energy: 500,       // текущая энергия
+  fund: 0,           // фонд сезона
+  myFund: 0,         // вклад игрока в фонд
+  boostUntil: 0,     // до какого времени активен буст x2
+  lastTick: Date.now(),
+  businesses: [
+    // income = доход за секунду за каждый уровень; price(l) = цена улучшения уровня l
+    { name:'Кофейня «Крамбл»', emoji:'☕', unlock:100,  income:2,  level:0, price:100 },
+    { name:'Гараж «Поршень»',  emoji:'🔧', unlock:500,  income:8,  level:0, price:500 },
+    { name:'Теплица «Росток»', emoji:'🌱', unlock:2500, income:30, level:0, price:2500 },
+  ]
+};
+
+const MAX_ENERGY = 500;
+const FUND_GOAL = 1000000;
+const SAVE_KEY = 'tapkap_save_v1';
+
+/* Загрузка сохранения (прогресс живёт в браузере игрока) */
+try {
+  const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
+  if (saved) {
+    state.coins = saved.coins || 0;
+    state.energy = Math.min(saved.energy ?? 500, MAX_ENERGY);
+    state.fund = saved.fund || 0;
+    state.myFund = saved.myFund || 0;
+    state.businesses = saved.businesses || state.businesses;
+  }
+} catch(e) {}
+
+function save() {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+
+/* ============ ТЕЛЕГРАМ (работает, когда игра откроется как Mini App) ============ */
+try {
+  const tg = window.Telegram?.WebApp;
+  if (tg) {
+    tg.ready(); tg.expand();
+    if (tg.initDataUnsafe?.user?.first_name)
+      document.getElementById('meName').textContent = tg.initDataUnsafe.user.first_name;
+    window._haptic = () => { try { tg.HapticFeedback.impactOccurred('light'); } catch(e){} };
+  }
+} catch(e) {}
+
+const fmt = n => Math.floor(n).toLocaleString('ru-RU');
+
+/* ============ ЭКОНОМИКА ============ */
+function boostMult() { return Date.now() < state.boostUntil ? 2 : 1; }
+function incomePerSec() { return state.businesses.reduce((s,b)=>s+b.income*b.level,0); }
+
+/* ============ ЭКРАНЫ ============ */
+const screens = document.querySelectorAll('.screen');
+document.querySelectorAll('nav button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    screens.forEach(s => s.classList.remove('active'));
+    document.getElementById('scr-'+btn.dataset.scr).classList.add('active');
+    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    if (btn.dataset.scr === 'biz') renderBiz();
+    if (btn.dataset.scr === 'fund') renderFund();
+    if (btn.dataset.scr === 'top') renderTop();
+    if (btn.dataset.scr === 'me') renderMe();
+  });
+});
+
+/* ============ ТАП-ЗОНА ============ */
+const coinEl = document.getElementById('coin');
+const tapzone = document.getElementById('tapzone');
+
+coinEl.addEventListener('pointerdown', (e) => {
+  if (state.energy <= 0) return;
+  state.energy -= 1;
+  const gain = 1 * boostMult();
+  state.coins += gain;
+  state.fund += gain * 0.1;      // 10% каждого тапа — в фонд
+  state.myFund += gain * 0.1;
+  window._haptic && window._haptic();
+  save();
+
+  // визуальный отклик: кольцо + летящая цифра + монетка
+  const rect = tapzone.getBoundingClientRect();
+  const x = e.clientX - rect.left, y = e.clientY - rect.top;
+
+  const ring = document.createElement('div');
+  ring.className = 'ring';
+  ring.style.left = (x-30)+'px'; ring.style.top = (y-30)+'px';
+  tapzone.appendChild(ring);
+  setTimeout(()=>ring.remove(), 600);
+
+  const f = document.createElement('div');
+  f.className = 'float';
+  f.textContent = '+'+gain;
+  f.style.left = (x-14)+'px'; f.style.top = (y-26)+'px';
+  tapzone.appendChild(f);
+  setTimeout(()=>f.remove(), 900);
+
+  const mc = document.createElement('div');
+  mc.className = 'minicoin';
+  mc.textContent = '🪙';
+  mc.style.left = (x + (Math.random()*40-20)) + 'px'; mc.style.top = y+'px';
+  tapzone.appendChild(mc);
+  setTimeout(()=>mc.remove(), 800);
+
+  renderTopbar();
+});
+
+/* ============ БУСТ x2 ============ */
+const boostBtn = document.getElementById('boostBtn');
+boostBtn.addEventListener('click', () => {
+  state.boostUntil = Date.now() + 2*60*1000;   // 2 минуты
+  save();
+});
+function renderBoost() {
+  const left = state.boostUntil - Date.now();
+  if (left > 0) {
+    const m = Math.floor(left/60000), s = Math.floor(left%60000/1000);
+    boostBtn.textContent = '🔥 Буст x2 активен: ' + m + ':' + String(s).padStart(2,'0');
+    boostBtn.disabled = true;
+    document.getElementById('boostNote').textContent = 'Доход удвоен!';
+  } else {
+    boostBtn.textContent = '🔥 Буст x2 — запустить';
+    boostBtn.disabled = false;
+    document.getElementById('boostNote').textContent = 'Удваивает доход на 2 минуты';
+  }
+}
+
+/* ============ БИЗНЕСЫ ============ */
+function renderBiz() {
+  const list = document.getElementById('bizList');
+  list.innerHTML = '';
+  state.businesses.forEach((b,i) => {
+    const unlocked = state.coins >= b.unlock || b.level > 0;
+    const card = document.createElement('div');
+    card.className = 'biz-card';
+    if (!unlocked) {
+      card.innerHTML = '<div class="biz-ava">🔒</div><div class="biz-info">'
+        + '<div class="biz-name">'+b.name+'</div>'
+        + '<div class="biz-sub">Открой за <b style="color:#ffd166">'+fmt(b.unlock)+' 🪙</b></div></div>';
+      const btn = document.createElement('button');
+      btn.className='up-btn'; btn.textContent='Открыть';
+      btn.disabled = state.coins < b.unlock;
+      btn.onclick = () => {
+        if (state.coins < b.unlock) return;
+        state.coins -= b.unlock; b.level = 1; save(); renderBiz();
+      };
+      card.appendChild(btn);
+    } else {
+      const nextPrice = Math.floor(b.price * Math.pow(1.6, b.level));
+      card.innerHTML = '<div class="biz-ava">'+b.emoji+'</div><div class="biz-info">'
+        + '<div class="biz-name">'+b.name+'</div>'
+        + '<div class="biz-sub">Уровень '+b.level+' · доход +'+(b.income*b.level)+'/сек</div></div>';
+      const btn = document.createElement('button');
+      btn.className='up-btn';
+      btn.textContent = '↑ ' + fmt(nextPrice) + ' 🪙';
+      btn.disabled = state.coins < nextPrice;
+      btn.onclick = () => {
+        if (state.coins < nextPrice) return;
+        state.coins -= nextPrice; b.level += 1; save(); renderBiz();
+      };
+      card.appendChild(btn);
+    }
+    list.appendChild(card);
+  });
+}
+
+/* ============ ФОНД ============ */
+function renderFund() {
+  document.getElementById('fundBig').textContent = fmt(state.fund) + ' 🪙';
+  const pct = Math.min(100, state.fund/FUND_GOAL*100);
+  document.getElementById('fundBar2').style.width = pct+'%';
+  const share = state.fund > 0 ? (state.myFund/state.fund*100) : 0;
+  document.getElementById('sharePct').textContent = share.toFixed(2)+'%';
+}
+
+/* ============ ТОП (демо) ============ */
+function renderTop() {
+  const demo = [
+    ['🦊','Лисёнок Кэп',84200],['🐨','Мистер Хруст',65100],['🐼','Марафонец Пао',58800],
+    ['🐯','Тигрца Кэша',44100],['🦉','Профессор Монета',37900],['🐻','Игрок', Math.floor(state.coins)]
+  ].sort((a,b)=>b[2]-a[2]);
+  const list = document.getElementById('topList');
+  list.innerHTML = '';
+  demo.forEach((d,i)=>{
+    const row = document.createElement('div');
+    row.className='top-row';
+    row.innerHTML = '<span class="place">'+(i+1)+'</span><span style="font-size:22px">'+d[0]+'</span>'
+      + '<span style="flex:1">'+d[1]+'</span><b style="color:#ffd166">'+fmt(d[2])+'</b>';
+    list.appendChild(row);
+  });
+}
+
+/* ============ ПРОФИЛЬ ============ */
+function renderMe() {
+  document.getElementById('meCoins').textContent = fmt(state.coins);
+  document.getElementById('meIncome').textContent = incomePerSec()+'/сек';
+  document.getElementById('meFund').textContent = fmt(state.myFund);
+}
+
+/* ============ ОБНОВЛЕНИЕ ВЕРХНЕЙ ПАНЕЛИ ============ */
+function renderTopbar() {
+  document.getElementById('coinsNum').textContent = fmt(state.coins);
+  document.getElementById('fundShort').textContent = fmt(state.fund);
+  const pct = Math.min(100, state.fund/FUND_GOAL*100);
+  document.getElementById('fundBar').style.width = pct+'%';
+  document.getElementById('energyBar').style.width = (state.energy/MAX_ENERGY*100)+'%';
+  document.getElementById('energyTxt').textContent = Math.floor(state.energy)+'/'+MAX_ENERGY;
+}
+
+/* ============ ИГРОВОЙ ЦИКЛ (тикает каждую секунду) ============ */
+setInterval(() => {
+  const now = Date.now();
+  const dt = Math.min((now - state.lastTick)/1000, 60); // защита от скачков времени
+  state.lastTick = now;
+
+  // энергия восстанавливается: +1 в секунду
+  state.energy = Math.min(MAX_ENERGY, state.energy + dt);
+
+  // пассивный доход бизнесов; 10% уходит в фонд
+  const inc = incomePerSec() * boostMult() * dt;
+  if (inc > 0) {
+    state.coins += inc;
+    state.fund += inc * 0.1;
+    state.myFund += inc * 0.1;
+  }
+  save();
+  renderTopbar();
+  renderBoost();
+}, 1000);
+
+renderTopbar();
+renderBoost();
+</script>
+</body>
+</html>
