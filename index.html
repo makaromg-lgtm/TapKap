@@ -369,7 +369,8 @@ function renderTopbar() {
 setInterval(() => {
   const now = Date.now();
   const dt = Math.min((now - state.lastTick)/1000, 60); // защита от скачков времени
-  state.lastTick = now;
+  state.lastTick = now;  localStorage.setItem('tk_lastSeen', String(now));
+
 
   // энергия восстанавливается: +1 в секунду
   state.energy = Math.min(MAX_ENERGY, state.energy + dt);
@@ -384,8 +385,6 @@ setInterval(() => {
   save();
   renderTopbar();
   renderBoost();
-}, 1000);
-
 /* ====== ОФФЛАЙН-ДОХОД ====== */
 function showToast(text) {
   const el = document.createElement('div');
@@ -399,18 +398,22 @@ function showToast(text) {
 }
 
 (function () {
-  const OFFLINE_CAP = 3 * 60 * 60 * 1000; // максимум 3 часа оффлайна
-  const away = Math.min(Date.now() - (state.lastTick || Date.now()), OFFLINE_CAP);
-  if (away >= 0) { // СЧИТАЕМ ВСЕГДА — для проверки
+  const OFFLINE_CAP = 3 * 60 * 60 * 1000;
+  const now = Date.now();
+  const prev = parseInt(localStorage.getItem('tk_lastSeen') || '0', 10);
+  localStorage.setItem('tk_lastSeen', String(now));
+  const away = Math.min(prev ? now - prev : 0, OFFLINE_CAP);
+  if (away > 60000) {
     const off = incomePerSec() * (away / 1000);
     state.coins += off;
     state.fund += off * 0.1;
     state.myFund += off * 0.1;
-    state.lastTick = Date.now();
+    state.lastTick = now;
     save();
-    showToast('Проверка: не было ' + Math.floor(away/1000) + ' сек, +' + Math.floor(off) + ' 🪙');
+    showToast('Пока вас не было: +' + Math.floor(off) + ' 🪙 (' + Math.floor(away / 60000) + ' мин)');
   }
 })();
+
 renderTopbar();
 renderBoost();
 </script>
