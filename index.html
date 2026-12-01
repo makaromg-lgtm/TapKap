@@ -401,14 +401,14 @@ function showToast(text) {
 (function () {
   const OFFLINE_CAP = 3 * 60 * 60 * 1000; // максимум 3 часа оффлайна
   const away = Math.min(Date.now() - (state.lastTick || Date.now()), OFFLINE_CAP);
-  if (away > 60000) { // считаем, если отсутствовал больше минуты
+  if (away >= 0) { // СЧИТАЕМ ВСЕГДА — для проверки
     const off = incomePerSec() * (away / 1000);
     state.coins += off;
     state.fund += off * 0.1;
     state.myFund += off * 0.1;
     state.lastTick = Date.now();
     save();
-    showToast('Пока вас не было: +' + Math.floor(off) + ' 🪙');
+    showToast('Проверка: не было ' + Math.floor(away/1000) + ' сек, +' + Math.floor(off) + ' 🪙');
   }
 })();
 renderTopbar();
