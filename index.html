@@ -386,6 +386,31 @@ setInterval(() => {
   renderBoost();
 }, 1000);
 
+/* ====== ОФФЛАЙН-ДОХОД ====== */
+function showToast(text) {
+  const el = document.createElement('div');
+  el.textContent = text;
+  el.style.cssText = 'position:fixed;left:50%;bottom:90px;transform:translateX(-50%);' +
+    'background:#2a2030;color:#f5ead8;padding:10px 16px;border-radius:12px;' +
+    'font-size:14px;z-index:99;opacity:0;transition:opacity .3s;white-space:nowrap';
+  document.body.appendChild(el);
+  requestAnimationFrame(() => { el.style.opacity = 1; });
+  setTimeout(() => { el.remove(); }, 4000);
+}
+
+(function () {
+  const OFFLINE_CAP = 3 * 60 * 60 * 1000; // максимум 3 часа оффлайна
+  const away = Math.min(Date.now() - (state.lastTick || Date.now()), OFFLINE_CAP);
+  if (away > 60000) { // считаем, если отсутствовал больше минуты
+    const off = incomePerSec() * (away / 1000);
+    state.coins += off;
+    state.fund += off * 0.1;
+    state.myFund += off * 0.1;
+    state.lastTick = Date.now();
+    save();
+    showToast('Пока вас не было: +' + Math.floor(off) + ' 🪙');
+  }
+})();
 renderTopbar();
 renderBoost();
 </script>
