@@ -180,7 +180,7 @@ h3{font-size:16px;margin-bottom:6px}
 </div>
 
 <script>
-/* ===== ТЕЛО ТАПИКА (120x140) ===== */
+/* ===== ТЕЛО ТАПИКА ===== */
 function bodyInner(c){
  var B=c[0],BL=c[1],E=c[2],L='#5c3a00';
  return '<circle cx="30" cy="34" r="13" fill="'+B+'" stroke="'+L+'" stroke-width="3"/>'+
@@ -691,7 +691,7 @@ function renderCards(){
 }
 function skinCardArt(si,silhouette){
  var cols=silhouette?['#2a2140','#2a2140','#2a2140']:SKINS[si].cols;
- var inner='<g transform="translate(8,18) scale(.6)">'+bodyInner(cols)+(silhouette?'':'')+outfitInner(null,si)+'</g>';
+ var inner='<g transform="translate(8,18) scale(.6)">'+bodyInner(cols)+outfitInner(null,si)+'</g>';
  return '<svg viewBox="0 0 100 100" width="100%" height="100%">'+inner+'</svg>';
 }
 function renderSkins(){
@@ -805,6 +805,7 @@ setInterval(function(){
 </script>
 </body>
 </html>
+
 
 
 
