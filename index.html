@@ -180,6 +180,17 @@ h3{font-size:16px;margin-bottom:6px}
 </div>
 
 <script>
+/* ===== СКИНЫ (объявлены ДО рисования карточек) ===== */
+var SKINS=[
+ {n:'Классик',r:0,cols:['#ffd76a','#fff3c4','#f5a623']},
+ {n:'Огненный',r:1,cols:['#ff8a5c','#ffd8bd','#e2552b']},
+ {n:'Ледяной',r:1,cols:['#8fd8ff','#e6f7ff','#4aa8e0']},
+ {n:'Изумрудный',r:1,cols:['#7bffb0','#dbffe9','#2fb96a']},
+ {n:'Космический',r:2,cols:['#b18aff','#eadcff','#6d3fd4']},
+ {n:'Король Тапик',r:3,cols:['#fff3d6','#ffffff','#e8c15a']}
+];
+var RNAME=['Обычная','Редкая','Эпическая','Легендарная'];
+var RCOL=['#e5e7eb','#3b82f6','#a855f7','#facc15'];
 /* ===== ТЕЛО ТАПИКА ===== */
 function bodyInner(c){
  var B=c[0],BL=c[1],E=c[2],L='#5c3a00';
@@ -331,16 +342,6 @@ var CARDS=[
  {n:'Тапик-директор',a:'c_boss',r:2},{n:'Тапик на ракете',a:'c_rocket',r:2},
  {n:'Корона Тапика',a:'c_crown',r:3},{n:'Алмаз ТапКапа',a:'c_diam',r:3}
 ];
-var SKINS=[
- {n:'Классик',r:0,cols:['#ffd76a','#fff3c4','#f5a623']},
- {n:'Огненный',r:1,cols:['#ff8a5c','#ffd8bd','#e2552b']},
- {n:'Ледяной',r:1,cols:['#8fd8ff','#e6f7ff','#4aa8e0']},
- {n:'Изумрудный',r:1,cols:['#7bffb0','#dbffe9','#2fb96a']},
- {n:'Космический',r:2,cols:['#b18aff','#eadcff','#6d3fd4']},
- {n:'Король Тапик',r:3,cols:['#fff3d6','#ffffff','#e8c15a']}
-];
-var RNAME=['Обычная','Редкая','Эпическая','Легендарная'];
-var RCOL=['#e5e7eb','#3b82f6','#a855f7','#facc15'];
 var SKIN_REW=[0,300,800,2000];
 var DAILY_REW=[200,400,600,900,1200,1600,2500];
 var ENER_MAX=500,BOOST_MS=120000,ADBOOST_MS=900000,OFFLINE_CAP=3*3600000,SEASON_MS=3*86400000,AD_DAILY=5;
@@ -805,6 +806,7 @@ setInterval(function(){
 </script>
 </body>
 </html>
+
 
 
 
