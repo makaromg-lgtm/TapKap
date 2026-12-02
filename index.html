@@ -15,13 +15,19 @@ h2{font-size:22px;margin-bottom:10px;text-shadow:0 2px 8px rgba(0,0,0,.4)}
 h3{font-size:16px;margin-bottom:6px}
 #balance{text-align:center;font-size:38px;font-weight:800;margin:10px 0 2px;color:#ffd76a;text-shadow:0 0 24px rgba(255,200,80,.45)}
 #incomev{text-align:center;font-size:13px;opacity:.85}
-#coinwrap{text-align:center;margin:20px 0}
-#coin{position:relative;width:240px;height:240px;user-select:none;cursor:pointer;transition:transform .08s;filter:drop-shadow(0 14px 30px rgba(0,0,0,.55)) drop-shadow(0 0 40px rgba(255,190,60,.25))}
+#coinwrap{text-align:center;margin:16px 0 4px}
+#coin{position:relative;width:225px;height:225px;user-select:none;cursor:pointer;transition:transform .08s;filter:drop-shadow(0 14px 30px rgba(0,0,0,.55)) drop-shadow(0 0 40px rgba(255,190,60,.25));display:inline-block}
 #coin svg{animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
 #coin.press{transform:scale(.92)}
 #coin.shake{animation:shake .5s!important}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px) rotate(-3deg)}40%{transform:translateX(8px) rotate(3deg)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+#tapikwrap{text-align:center;margin:2px 0 8px}
+#tapik{width:104px;height:122px;display:inline-block;animation:bob 2.8s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#tapik.hop{animation:hop .5s ease!important}
+@keyframes hop{0%{transform:translateY(0)}35%{transform:translateY(-18px) rotate(-4deg)}70%{transform:translateY(2px)}100%{transform:translateY(0)}}
+#tapikname{font-size:12px;opacity:.7;margin-top:-4px}
 .fly{position:fixed;font-weight:800;color:#ffe28a;pointer-events:none;z-index:20;animation:flyup .8s ease-out forwards;text-shadow:0 2px 6px rgba(0,0,0,.6)}
 @keyframes flyup{to{transform:translateY(-80px);opacity:0}}
 .confetti{position:fixed;top:-14px;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:45;animation:fall 1.7s ease-in forwards}
@@ -52,17 +58,17 @@ h3{font-size:16px;margin-bottom:6px}
 #nav button.on{color:#ffd76a}
 #nav button span{display:inline-block;font-size:19px}
 #notice{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#2b1055;border:1px solid #ffd76a;color:#ffd76a;padding:10px 18px;border-radius:14px;display:none;z-index:40;white-space:nowrap;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
-.branchpick{display:flex;flex-direction:column;gap:10px}
-.bpick{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;cursor:pointer;border:2px solid transparent;background:rgba(255,255,255,.07)}
+.bpick{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;cursor:pointer;border:2px solid transparent;background:rgba(255,255,255,.07);margin-bottom:10px}
 .bpick.sel{border-color:#ffd76a}
 .bico{width:56px;height:56px;flex-shrink:0}
 .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ccard{border-radius:14px;padding:12px;text-align:center;border:2px solid transparent;background:rgba(255,255,255,.07)}
+.ccard{border-radius:14px;padding:12px;text-align:center;border:2px solid transparent;background:rgba(255,255,255,.07);cursor:pointer}
 .ccard .ci{width:64px;height:64px;margin:0 auto}
 .ccard .cn{font-size:12px;margin-top:4px}
 .ccard .cr{font-size:10px;margin-top:2px;opacity:.85}
-.ccard.off{opacity:.3;filter:grayscale(1)}
+.ccard.off{opacity:.35;filter:grayscale(1)}
 .r1c{border-color:#3b82f6}.r2c{border-color:#a855f7}.r3c{border-color:#facc15}
+.ccard.eq{border-color:#ffd76a;box-shadow:0 0 14px rgba(255,215,106,.35)}
 #bigbank{font-size:40px;font-weight:800;color:#7bff8a;text-shadow:0 0 30px rgba(123,255,138,.4);text-align:center}
 #bigshare{font-size:28px;font-weight:800;color:#ffd76a;text-align:center}
 .tnode{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px}
@@ -102,6 +108,7 @@ h3{font-size:16px;margin-bottom:6px}
   <div id="balance">0</div>
   <div class="dim" id="incomev">Доход: +0 в сек</div>
   <div id="coinwrap"><div id="coin"></div></div>
+  <div id="tapikwrap"><div id="tapik"></div><div id="tapikname">Тапик</div></div>
   <div id="enerrow"><span>⚡</span><div class="bar"><div id="enerfill"></div></div><span id="enerv">500/500</span></div>
   <button id="btnboost" class="btn">🔥 Буст ×2 — запустить</button>
   <div id="boosthint">Бесплатный буст ×2 на 2 минуты</div>
@@ -116,9 +123,12 @@ h3{font-size:16px;margin-bottom:6px}
 
 <div class="screen" id="scr-cards"><h2>🃏 Коллекция</h2>
   <p class="dim" style="margin-bottom:12px">Карточки падают с тапов и покупок. Каждая уникальная даёт <b>+2% к доходу</b>.</p>
-  <button id="adcase" class="adbtn" style="width:100%">📺 Реклама: открыть кейс с карточкой</button>
+  <button id="adcase" class="adbtn" style="width:100%">📺 Реклама: кейс (карточка + шанс скина)</button>
   <div id="adhint2" style="text-align:center;font-size:11px;opacity:.65;margin:6px 0 12px">Просмотров сегодня: 0/5</div>
   <div id="cgrid" class="cgrid"></div>
+  <h2 style="margin-top:20px">✨ Скины Тапика</h2>
+  <p class="dim" style="margin-bottom:12px">Падают из кейсов и с тапов. Тапни по открытому — наденешь.</p>
+  <div id="sgrid" class="cgrid"></div>
 </div>
 
 <div class="screen" id="scr-quest"><h2>🎯 Задания</h2>
@@ -146,6 +156,7 @@ h3{font-size:16px;margin-bottom:6px}
     <div class="row" style="margin-top:8px"><span>Направление</span><b id="st-branch">—</b></div>
     <div class="row" style="margin-top:8px"><span>Ступеней пройдено</span><b id="st-stage">0/6</b></div>
     <div class="row" style="margin-top:8px"><span>Карточек собрано</span><b id="st-cards">0/11</b></div>
+    <div class="row" style="margin-top:8px"><span>Скинов собрано</span><b id="st-skins">1/6</b></div>
     <div class="row" style="margin-top:8px"><span>Бонус коллекции</span><b id="st-cbonus">+0%</b></div>
   </div>
   <button id="btnreset" class="btn red">Сбросить прогресс</button>
@@ -169,62 +180,105 @@ h3{font-size:16px;margin-bottom:6px}
 </div>
 
 <script>
-/* ===== ВЕКТОРНАЯ ГРАФИКА ===== */
-/* Персонажи профессий (мультяшный стиль, рисуются кодом) */
-function avatarInner(kind){
- var skin='#ffd9a8',line='#7a4a00';
- var shirt=['#fff7ed','#1e3a8a','#b91c1c','#312e81'][kind];
- var s='<path d="M22,100 Q50,74 78,100 Z" fill="'+shirt+'" stroke="'+line+'" stroke-width="2.5"/>';
- s+='<circle cx="50" cy="50" r="17" fill="'+skin+'" stroke="'+line+'" stroke-width="2.5"/>';
- s+='<circle cx="44" cy="48" r="2.4" fill="#1f2937"/><circle cx="56" cy="48" r="2.4" fill="#1f2937"/>';
- s+='<path d="M45,56 q5,4 10,0" stroke="'+line+'" stroke-width="2" fill="none" stroke-linecap="round"/>';
- if(kind===0){
-  s+='<rect x="36" y="28" width="28" height="10" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>';
-  s+='<circle cx="41" cy="22" r="7" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/><circle cx="50" cy="19" r="8" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/><circle cx="59" cy="22" r="7" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>';
- }else if(kind===1){
-  s+='<path d="M33,44 A17,17 0 0 1 67,44 L67,47 L33,47 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>';
-  s+='<rect x="27" y="45" width="32" height="5" rx="2.5" fill="#1e3a8a"/>';
- }else if(kind===2){
-  s+='<ellipse cx="47" cy="35" rx="20" ry="8" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2" transform="rotate(-8 47 35)"/>';
-  s+='<circle cx="63" cy="31" r="2.5" fill="#fbbf24"/>';
- }else{
-  s+='<path d="M32,48 A18,18 0 0 1 68,48" stroke="#111827" stroke-width="5" fill="none" stroke-linecap="round"/>';
-  s+='<rect x="28" y="44" width="9" height="16" rx="4.5" fill="#111827"/><rect x="63" y="44" width="9" height="16" rx="4.5" fill="#111827"/>';
+/* ===== ТЕЛО ТАПИКА (120x140) ===== */
+function bodyInner(c){
+ var B=c[0],BL=c[1],E=c[2],L='#5c3a00';
+ return '<circle cx="30" cy="34" r="13" fill="'+B+'" stroke="'+L+'" stroke-width="3"/>'+
+ '<circle cx="90" cy="34" r="13" fill="'+B+'" stroke="'+L+'" stroke-width="3"/>'+
+ '<circle cx="30" cy="34" r="5.5" fill="'+E+'"/><circle cx="90" cy="34" r="5.5" fill="'+E+'"/>'+
+ '<ellipse cx="60" cy="84" rx="42" ry="44" fill="'+B+'" stroke="'+L+'" stroke-width="3"/>'+
+ '<ellipse cx="60" cy="98" rx="27" ry="28" fill="'+BL+'" opacity=".95"/>'+
+ '<circle cx="46" cy="72" r="6" fill="#fff"/><circle cx="74" cy="72" r="6" fill="#fff"/>'+
+ '<circle cx="47.5" cy="73" r="3" fill="#1f2937"/><circle cx="75.5" cy="73" r="3" fill="#1f2937"/>'+
+ '<ellipse cx="36" cy="82" rx="5" ry="3" fill="rgba(255,90,90,.4)"/><ellipse cx="84" cy="82" rx="5" ry="3" fill="rgba(255,90,90,.4)"/>'+
+ '<path d="M52,86 q8,7 16,0" stroke="'+L+'" stroke-width="2.5" fill="none" stroke-linecap="round"/>'+
+ '<ellipse cx="19" cy="94" rx="8" ry="12" fill="'+B+'" stroke="'+L+'" stroke-width="3"/>'+
+ '<ellipse cx="101" cy="94" rx="8" ry="12" fill="'+B+'" stroke="'+L+'" stroke-width="3"/>'+
+ '<ellipse cx="44" cy="128" rx="11" ry="6.5" fill="'+B+'" stroke="'+L+'" stroke-width="3"/>'+
+ '<ellipse cx="76" cy="128" rx="11" ry="6.5" fill="'+B+'" stroke="'+L+'" stroke-width="3"/>';
+}
+function outfitInner(kind,si){
+ var s='';
+ if(kind==='baker'){
+  s+='<g><circle cx="48" cy="18" r="9" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><circle cx="60" cy="14" r="11" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><circle cx="72" cy="18" r="9" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><rect x="42" y="22" width="36" height="14" rx="4" fill="#fff" stroke="#cbd5e1" stroke-width="2"/></g>';
+  s+='<path d="M40,90 h40 v24 q0,6 -6,6 h-28 q-6,0 -6,-6 Z" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><path d="M48,90 l4,-8 h16 l4,8" fill="none" stroke="#cbd5e1" stroke-width="2"/>';
+ }else if(kind==='auto'){
+  s+='<path d="M42,32 A18,13 0 0 1 78,32 L78,37 L42,37 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/><rect x="34" y="35" width="36" height="5" rx="2.5" fill="#1e3a8a"/>';
+  s+='<rect x="44" y="88" width="32" height="34" rx="6" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2"/><rect x="46" y="80" width="7" height="14" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.5"/><rect x="67" y="80" width="7" height="14" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.5"/><circle cx="60" cy="104" r="3.5" fill="#93c5fd"/>';
+  s+='<g transform="translate(96,88) rotate(-30 12 12) scale(.4)"><rect x="44" y="24" width="12" height="46" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="3"/><path d="M38,20 a12,12 0 1 1 24,0 l-6,6 h-12 Z" fill="#e2e8f0" stroke="#475569" stroke-width="3"/></g>';
+ }else if(kind==='coffee'){
+  s+='<path d="M42,32 A18,13 0 0 1 78,32 L78,37 L42,37 Z" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2"/><rect x="36" y="35" width="32" height="5" rx="2.5" fill="#7f1d1d"/>';
+  s+='<path d="M40,90 h40 v24 q0,6 -6,6 h-28 q-6,0 -6,-6 Z" fill="#166534" stroke="#14532d" stroke-width="2"/><path d="M48,90 l4,-8 h16 l4,8" fill="none" stroke="#14532d" stroke-width="2"/><rect x="52" y="98" width="16" height="6" rx="2" fill="#fbbf24"/>';
+ }else if(kind==='farm'){
+  s+='<ellipse cx="60" cy="24" rx="32" ry="8" fill="#eab308" stroke="#a16207" stroke-width="2.5"/><path d="M44,26 a16,11 0 0 1 32,0 Z" fill="#facc15" stroke="#a16207" stroke-width="2.5"/><path d="M44,24 h32" stroke="#ca8a04" stroke-width="2"/>';
+  s+='<rect x="44" y="88" width="32" height="32" rx="6" fill="#4d7c0f" stroke="#3f6212" stroke-width="2"/><rect x="46" y="80" width="7" height="14" fill="#4d7c0f" stroke="#3f6212" stroke-width="1.5"/><rect x="67" y="80" width="7" height="14" fill="#4d7c0f" stroke="#3f6212" stroke-width="1.5"/>';
+  s+='<rect x="34" y="118" width="20" height="13" rx="4" fill="#7c2d12" stroke="#431407" stroke-width="2"/><rect x="66" y="118" width="20" height="13" rx="4" fill="#7c2d12" stroke="#431407" stroke-width="2"/>';
+  s+='<g transform="translate(94,74) scale(.42)"><line x1="30" y1="10" x2="30" y2="62" stroke="#8b5a2b" stroke-width="6" stroke-linecap="round"/><line x1="14" y1="62" x2="46" y2="62" stroke="#8b5a2b" stroke-width="5" stroke-linecap="round"/><path d="M18,62 v12 M26,62 v13 M34,62 v13 M42,62 v12" stroke="#8b5a2b" stroke-width="4" stroke-linecap="round"/></g>';
+ }else if(kind==='boss'){
+  s+='<path d="M36,96 q0,-10 12,-12 h24 q12,2 12,12 v24 h-48 Z" fill="#1e293b" stroke="#0f172a" stroke-width="2"/><path d="M52,86 h16 l-3,7 h-10 Z" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><path d="M57,93 l3,12 l3,-12 Z" fill="#dc2626"/>';
+ }
+ if(si===5){
+  s+='<g><path d="M42,26 L46,8 L54,18 L60,4 L66,18 L74,8 L78,26 Z" fill="#fcd34d" stroke="#92400e" stroke-width="2.5"/><circle cx="60" cy="16" r="3" fill="#ef4444"/></g>';
  }
  return s;
 }
-/* Герб ТапКапа: бейсболка с монетой-логотипом, лавровые листья, надпись TAPKAP по верхней дуге */
-function leaf(x,y,a){return '<ellipse cx="'+x+'" cy="'+y+'" rx="7" ry="3.2" fill="#c07f10" stroke="#8a5200" stroke-width="1.5" transform="rotate('+a+' '+x+' '+y+')"/>';}
-function coinSVG(br){
- var crest;
- if(br>=0){
-  crest='<svg x="54" y="46" width="92" height="92" viewBox="0 0 100 100">'+avatarInner(br)+'</svg>';
- }else{
-  crest='<g transform="translate(100,108)">'+
-   '<path d="M-34,2 Q-34,-26 0,-26 Q34,-26 34,2 L34,8 L-34,8 Z" fill="#8a5200" transform="translate(2.5,-2)"/>'+
-   '<path d="M-34,2 Q-34,-26 0,-26 Q34,-26 34,2 L34,8 L-34,8 Z" fill="#c07f10"/>'+
-   '<path d="M-34,8 L34,8 Q42,8 44,15 Q44,21 34,21 L-28,21 Q-36,21 -36,14 Z" fill="#8a5200" transform="translate(2.5,-2)"/>'+
-   '<path d="M-34,8 L34,8 Q42,8 44,15 Q44,21 34,21 L-28,21 Q-36,21 -36,14 Z" fill="#c07f10"/>'+
-   '<circle cx="0" cy="-10" r="8" fill="#ffd76a" stroke="#8a5200" stroke-width="2"/>'+
-   '<text x="0" y="-6" text-anchor="middle" font-size="10" font-weight="bold" fill="#7a4a00">T</text>'+
-   '</g>';
- }
- return '<svg viewBox="0 0 200 200" width="100%" height="100%">'+
-  '<defs><radialGradient id="cg" cx="33%" cy="28%" r="80%">'+
-  '<stop offset="0%" stop-color="#fff3c4"/><stop offset="35%" stop-color="#ffd76a"/><stop offset="65%" stop-color="#f5a623"/><stop offset="100%" stop-color="#b96a08"/></radialGradient>'+
-  '<radialGradient id="cg2" cx="40%" cy="35%" r="75%"><stop offset="0%" stop-color="#ffe9a8"/><stop offset="70%" stop-color="#f0b64a"/><stop offset="100%" stop-color="#c07f10"/></radialGradient>'+
-  '<path id="arcT" d="M16,100 A84,84 0 0 1 184,100" fill="none"/></defs>'+
-  '<circle cx="100" cy="100" r="96" fill="url(#cg)"/>'+
-  '<circle cx="100" cy="100" r="96" fill="none" stroke="#7a4a00" stroke-width="3" stroke-dasharray="3 4" opacity=".7"/>'+
-  '<circle cx="100" cy="100" r="80" fill="url(#cg2)"/>'+
-  '<circle cx="100" cy="100" r="80" fill="none" stroke="#8a5200" stroke-width="2.5" opacity=".55"/>'+
-  leaf(22,118,60)+leaf(16,98,88)+leaf(20,78,115)+leaf(30,60,140)+
-  leaf(178,118,-60)+leaf(184,98,-88)+leaf(180,78,-115)+leaf(170,60,-140)+
-  '<text font-size="12.5" font-weight="bold" fill="#8a5200" letter-spacing="4"><textPath href="#arcT" startOffset="50%" text-anchor="middle">TAPKAP</textPath></text>'+
-  crest+
-  '<ellipse cx="68" cy="50" rx="32" ry="13" fill="rgba(255,255,255,.25)" transform="rotate(-18 68 50)"/>'+
-  '</svg>';
+function tapikSVG(branch,si){
+ var cols=(SKINS[si]||SKINS[0]).cols;
+ var kind=branch>=0?['baker','auto','coffee','farm'][branch]:null;
+ return '<svg viewBox="0 0 120 140" width="100%" height="100%">'+bodyInner(cols)+outfitInner(kind,si)+'</svg>';
 }
+/* ===== МОНЕТА: 3D-чеканка с высеченным ТАПКАП ===== */
+function coinSVG(){
+ return '<svg viewBox="0 0 200 200" width="100%" height="100%">'+
+ '<defs>'+
+ '<radialGradient id="cgRim" cx="35%" cy="28%" r="85%"><stop offset="0%" stop-color="#fff6d0"/><stop offset="45%" stop-color="#ffd76a"/><stop offset="80%" stop-color="#f0a821"/><stop offset="100%" stop-color="#c07f10"/></radialGradient>'+
+ '<linearGradient id="cgFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffedb0"/><stop offset="55%" stop-color="#f8c24d"/><stop offset="100%" stop-color="#e09a18"/></linearGradient>'+
+ '<linearGradient id="emboss" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff3c4"/><stop offset="60%" stop-color="#f6bf45"/><stop offset="100%" stop-color="#d98e14"/></linearGradient>'+
+ '</defs>'+
+ '<circle cx="100" cy="104" r="94" fill="#a86a08"/>'+
+ '<circle cx="100" cy="98" r="95" fill="url(#cgRim)"/>'+
+ '<circle cx="100" cy="98" r="94" fill="none" stroke="#b97b0e" stroke-width="5" stroke-dasharray="4 5"/>'+
+ '<path d="M26,72 A82,82 0 0 1 174,72" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="5" stroke-linecap="round"/>'+
+ '<path d="M34,142 A76,76 0 0 0 166,142" fill="none" stroke="rgba(140,85,0,.5)" stroke-width="5" stroke-linecap="round"/>'+
+ '<circle cx="100" cy="98" r="76" fill="url(#cgFace)"/>'+
+ '<circle cx="100" cy="98" r="76" fill="none" stroke="#a5690b" stroke-width="2.5" opacity=".7"/>'+
+ '<circle cx="100" cy="98" r="69" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2"/>'+
+ '<text x="100" y="109" text-anchor="middle" font-size="29" font-weight="800" fill="#8a5200" transform="translate(0,2.6)" opacity=".8" font-family="Arial,sans-serif">ТАПКАП</text>'+
+ '<text x="100" y="109" text-anchor="middle" font-size="29" font-weight="800" fill="rgba(255,246,214,.9)" transform="translate(0,-2.2)" font-family="Arial,sans-serif">ТАПКАП</text>'+
+ '<text x="100" y="109" text-anchor="middle" font-size="29" font-weight="800" fill="url(#emboss)" stroke="#b97b0e" stroke-width="1" font-family="Arial,sans-serif">ТАПКАП</text>'+
+ '<circle cx="42" cy="98" r="3.5" fill="#b97b0e" opacity=".8"/><circle cx="158" cy="98" r="3.5" fill="#b97b0e" opacity=".8"/>'+
+ '<ellipse cx="66" cy="38" rx="30" ry="11" fill="rgba(255,255,255,.35)" transform="rotate(-18 66 38)"/>'+
+ '</svg>';
+}
+/* ===== RAW-ГРУППЫ (100x100) ===== */
+var RAW={
+ bread:'<g><ellipse cx="50" cy="58" rx="26" ry="16" fill="#b5651d" stroke="#7a3d0a" stroke-width="2"/><ellipse cx="50" cy="52" rx="26" ry="16" fill="#e8a04c" stroke="#7a3d0a" stroke-width="2"/><path d="M32,48 q6,-6 12,0 M46,48 q6,-6 12,0" stroke="#7a3d0a" stroke-width="2" fill="none"/></g>',
+ cake:'<g><rect x="30" y="52" width="40" height="22" rx="4" fill="#f9a8d4" stroke="#9d174d" stroke-width="2"/><rect x="34" y="42" width="32" height="12" rx="4" fill="#fce7f3" stroke="#9d174d" stroke-width="2"/><line x1="50" y1="30" x2="50" y2="42" stroke="#f59e0b" stroke-width="3"/><circle cx="50" cy="27" r="4" fill="#fbbf24"/></g>',
+ store:'<g><rect x="26" y="44" width="48" height="30" rx="3" fill="#e0f2fe" stroke="#075985" stroke-width="2"/><path d="M22,44 L50,28 L78,44 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/><rect x="44" y="56" width="12" height="18" fill="#0369a1"/></g>',
+ factory:'<g><rect x="24" y="50" width="44" height="26" fill="#94a3b8" stroke="#334155" stroke-width="2"/><path d="M24,50 L34,38 L34,50 M38,50 L48,38 L48,50" fill="none" stroke="#334155" stroke-width="2"/><rect x="30" y="58" width="8" height="8" fill="#1e293b"/><rect x="52" y="58" width="8" height="8" fill="#1e293b"/><rect x="66" y="40" width="8" height="36" fill="#64748b" stroke="#334155" stroke-width="2"/></g>',
+ globe:'<g><circle cx="50" cy="50" r="24" fill="#38bdf8" stroke="#0c4a6e" stroke-width="2"/><path d="M30,44 q10,-8 20,0 q10,8 20,0 M30,56 q10,8 20,0 q10,-8 20,0" stroke="#0c4a6e" stroke-width="2.5" fill="none"/><path d="M50,26 v48" stroke="#0c4a6e" stroke-width="2"/></g>',
+ wrench:'<g transform="rotate(35 50 50)"><rect x="44" y="28" width="12" height="44" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/><path d="M38,24 a12,12 0 1 1 24,0 l-6,6 h-12 Z" fill="#e2e8f0" stroke="#475569" stroke-width="2"/></g>',
+ wash:'<g><circle cx="50" cy="52" r="22" fill="#e0f2fe" stroke="#0c4a6e" stroke-width="2"/><path d="M36,52 q4,-8 8,0 q4,-8 8,0 q4,-8 8,0" stroke="#0369a1" stroke-width="3" fill="none"/><path d="M40,62 q5,-6 10,0 q5,-6 10,0" stroke="#0369a1" stroke-width="3" fill="none"/></g>',
+ sto:'<g><circle cx="50" cy="54" r="16" fill="#e5e7eb" stroke="#374151" stroke-width="3"/><circle cx="50" cy="54" r="7" fill="#374151"/><path d="M50,38 L50,30 M50,70 L50,62 M34,54 L26,54 M66,54 L74,54 M39,43 L33,37 M61,43 L67,37 M39,65 L33,71 M61,65 L67,71" stroke="#4b5563" stroke-width="4" stroke-linecap="round"/></g>',
+ car:'<g><path d="M24,62 q4,-16 18,-18 l4,-8 q2,-4 8,-4 h8 q6,0 8,5 l4,7 q10,2 12,12 l0,8 q0,4 -4,4 h-4 a8,8 0 0 1 -16,0 h-16 a8,8 0 0 1 -16,0 h-2 q-4,0 -4,-4 Z" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2"/><circle cx="38" cy="66" r="7" fill="#1e293b"/><circle cx="68" cy="66" r="7" fill="#1e293b"/></g>',
+ hq:'<g><rect x="30" y="34" width="40" height="42" fill="#e0e7ff" stroke="#312e81" stroke-width="2"/><path d="M30,34 L40,22 H60 L70,34 Z" fill="#4338ca"/><rect x="36" y="42" width="7" height="7" fill="#4338ca"/><rect x="57" y="42" width="7" height="7" fill="#4338ca"/><rect x="36" y="54" width="7" height="7" fill="#4338ca"/><rect x="57" y="54" width="7" height="7" fill="#4338ca"/><rect x="46" y="64" width="9" height="12" fill="#312e81"/></g>',
+ race:'<g><path d="M22,60 q14,-4 18,-14 q10,-8 26,-6 l8,8 q8,2 6,10 l-2,4 h-58 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/><circle cx="36" cy="64" r="7" fill="#111827"/><circle cx="66" cy="64" r="7" fill="#111827"/><path d="M70,42 l8,-10" stroke="#fbbf24" stroke-width="3"/></g>',
+ cup:'<g><path d="M32,40 h30 l-4,26 q-1,8 -11,8 t-11,-8 Z" fill="#fff1f2" stroke="#881337" stroke-width="2"/><path d="M62,44 h6 a7,7 0 0 1 0,14 h-4" fill="none" stroke="#881337" stroke-width="3"/><path d="M40,32 q3,-6 0,-10 M50,32 q3,-6 0,-10" stroke="#fda4af" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="46" cy="52" rx="9" ry="5" fill="#7c2d12"/></g>',
+ roast:'<g><ellipse cx="50" cy="60" rx="26" ry="12" fill="#9a3412" stroke="#5c1d05" stroke-width="2"/><rect x="44" y="30" width="12" height="22" rx="3" fill="#78350f" stroke="#5c1d05" stroke-width="2"/><path d="M38,26 q6,-8 12,0 q6,8 12,0" stroke="#fdba74" stroke-width="3" fill="none" stroke-linecap="round"/></g>',
+ chain:'<g><path d="M24,64 L50,32 L76,64 Z" fill="#f59e0b" stroke="#78350f" stroke-width="2"/><rect x="26" y="64" width="48" height="10" rx="3" fill="#d97706" stroke="#78350f" stroke-width="2"/><rect x="45" y="52" width="10" height="12" fill="#78350f"/></g>',
+ sprout:'<g><path d="M50,70 q-2,-14 0,-24" stroke="#2f9e44" stroke-width="4" fill="none"/><path d="M50,52 q-12,-4 -14,-16 q12,2 14,16 Z" fill="#4ade80" stroke="#166534" stroke-width="2"/><path d="M50,52 q12,-4 14,-16 q-12,2 -14,16 Z" fill="#4ade80" stroke="#166534" stroke-width="2"/><path d="M34,70 h32 l-4,14 h-24 Z" fill="#b45309" stroke="#7c2d12" stroke-width="2"/></g>',
+ greenhouse:'<g><path d="M24,72 v-26 a26,22 0 0 1 52,0 v26 Z" fill="rgba(180,240,255,.85)" stroke="#0e7490" stroke-width="2.5"/><path d="M50,26 v46 M28,50 h44" stroke="#0e7490" stroke-width="2"/><rect x="20" y="72" width="60" height="6" fill="#94a3b8"/></g>',
+ tractor:'<g><rect x="22" y="46" width="36" height="20" rx="4" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/><rect x="58" y="34" width="14" height="32" rx="3" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/><rect x="66" y="28" width="10" height="8" fill="#7f1d1d"/><circle cx="34" cy="72" r="12" fill="#1e293b"/><circle cx="34" cy="72" r="5" fill="#64748b"/><circle cx="66" cy="74" r="8" fill="#1e293b"/><circle cx="66" cy="74" r="3" fill="#64748b"/></g>',
+ barn:'<g><path d="M26,72 v-26 l24,-16 l24,16 v26 Z" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2.5"/><rect x="44" y="56" width="12" height="16" fill="#7f1d1d"/><path d="M26,46 h48" stroke="#fecaca" stroke-width="2"/><rect x="30" y="52" width="8" height="8" fill="#fde68a"/></g>',
+ lock:'<g><rect x="34" y="48" width="32" height="24" rx="4" fill="#cbd5e1" stroke="#334155" stroke-width="2"/><path d="M40,48 v-8 a10,10 0 0 1 20,0 v8" fill="none" stroke="#334155" stroke-width="4"/><circle cx="50" cy="58" r="4" fill="#334155"/></g>',
+ croissant:'<g><path d="M18,62 q10,-20 32,-24 q22,4 32,24 q-6,10 -16,6 q-8,8 -16,0 q-8,8 -16,0 q-10,4 -16,-6 Z" fill="#e8a04c" stroke="#7a3d0a" stroke-width="2.5"/><path d="M30,44 q20,-10 40,0" stroke="#7a3d0a" stroke-width="2" fill="none"/></g>',
+ grain:'<g><ellipse cx="50" cy="56" rx="14" ry="18" fill="#7c2d12" stroke="#431407" stroke-width="2"/><path d="M50,40 v32 M42,48 q8,4 16,0 M42,58 q8,4 16,0" stroke="#431407" stroke-width="2" fill="none"/></g>',
+ caseC:'<g><rect x="26" y="40" width="48" height="30" rx="5" fill="#92400e" stroke="#451a03" stroke-width="2.5"/><path d="M40,40 v-8 a10,10 0 0 1 20,0 v8" fill="none" stroke="#451a03" stroke-width="4"/><rect x="44" y="52" width="12" height="8" rx="2" fill="#fcd34d"/></g>',
+ crown:'<g><path d="M24,62 L28,36 L40,50 L50,30 L60,50 L72,36 L76,62 Z" fill="#fcd34d" stroke="#92400e" stroke-width="2.5"/><rect x="26" y="62" width="48" height="10" rx="3" fill="#d97706" stroke="#92400e" stroke-width="2"/><circle cx="50" cy="52" r="4" fill="#ef4444"/></g>',
+ diamond:'<g><path d="M30,40 h40 l12,14 l-32,28 l-32,-28 Z" fill="#67e8f9" stroke="#0e7490" stroke-width="2.5"/><path d="M30,40 l20,14 l20,-14 M50,54 l-20,14 M50,54 l20,14 M50,54 v28" stroke="#0e7490" stroke-width="2" fill="none"/><ellipse cx="42" cy="44" rx="8" ry="4" fill="rgba(255,255,255,.5)"/></g>',
+ rocket:'<g><path d="M50,18 q13,12 13,32 q0,16 -13,26 q-13,-10 -13,-26 q0,-20 13,-32 Z" fill="#e0e7ff" stroke="#312e81" stroke-width="2.5"/><circle cx="50" cy="42" r="7" fill="#7c3aed" stroke="#312e81" stroke-width="2"/><path d="M37,58 l-10,12 M63,58 l10,12 M50,76 v10" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"/></g>',
+ rake:'<g><line x1="30" y1="14" x2="30" y2="62" stroke="#8b5a2b" stroke-width="6" stroke-linecap="round"/><line x1="14" y1="62" x2="46" y2="62" stroke="#8b5a2b" stroke-width="5" stroke-linecap="round"/><path d="M18,62 v12 M26,62 v13 M34,62 v13 M42,62 v12" stroke="#8b5a2b" stroke-width="4" stroke-linecap="round"/></g>'
+};
 function icoBase(id,c1,c2,inner){
  return '<svg viewBox="0 0 100 100" width="100%" height="100%">'+
  '<defs><radialGradient id="'+id+'" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="'+c1+'"/><stop offset="100%" stop-color="'+c2+'"/></radialGradient></defs>'+
@@ -232,39 +286,29 @@ function icoBase(id,c1,c2,inner){
  '<circle cx="50" cy="50" r="48" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2"/>'+
  '<ellipse cx="36" cy="26" rx="20" ry="10" fill="rgba(255,255,255,.35)"/>'+inner+'</svg>';
 }
-var ART={
- bread:icoBase('gb1','#ffd98a','#e07b1a','<g><ellipse cx="50" cy="58" rx="26" ry="16" fill="#b5651d" stroke="#7a3d0a" stroke-width="2"/><ellipse cx="50" cy="52" rx="26" ry="16" fill="#e8a04c" stroke="#7a3d0a" stroke-width="2"/><path d="M32,48 q6,-6 12,0 M46,48 q6,-6 12,0" stroke="#7a3d0a" stroke-width="2" fill="none"/></g>'),
- cake:icoBase('gb2','#ff9ecf','#c2418f','<g><rect x="30" y="52" width="40" height="22" rx="4" fill="#f9a8d4" stroke="#9d174d" stroke-width="2"/><rect x="34" y="42" width="32" height="12" rx="4" fill="#fce7f3" stroke="#9d174d" stroke-width="2"/><line x1="50" y1="30" x2="50" y2="42" stroke="#f59e0b" stroke-width="3"/><circle cx="50" cy="27" r="4" fill="#fbbf24"/></g>'),
- store:icoBase('gb3','#a5f3fc','#0e7490','<g><rect x="26" y="44" width="48" height="30" rx="3" fill="#e0f2fe" stroke="#075985" stroke-width="2"/><path d="M22,44 L50,28 L78,44 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/><rect x="44" y="56" width="12" height="18" fill="#0369a1"/></g>'),
- factory:icoBase('gb4','#cbd5e1','#475569','<g><rect x="24" y="50" width="44" height="26" fill="#94a3b8" stroke="#334155" stroke-width="2"/><path d="M24,50 L34,38 L34,50 M38,50 L48,38 L48,50" fill="none" stroke="#334155" stroke-width="2"/><rect x="30" y="58" width="8" height="8" fill="#1e293b"/><rect x="52" y="58" width="8" height="8" fill="#1e293b"/><rect x="66" y="40" width="8" height="36" fill="#64748b" stroke="#334155" stroke-width="2"/></g>'),
- globe:icoBase('gb5','#7dd3fc','#1d4ed8','<g><circle cx="50" cy="50" r="24" fill="#38bdf8" stroke="#0c4a6e" stroke-width="2"/><path d="M30,44 q10,-8 20,0 q10,8 20,0 M30,56 q10,8 20,0 q10,-8 20,0" stroke="#0c4a6e" stroke-width="2.5" fill="none"/><path d="M50,26 v48" stroke="#0c4a6e" stroke-width="2"/></g>'),
- wrench:icoBase('gw','#bae6fd','#0369a1','<g transform="rotate(35 50 50)"><rect x="44" y="28" width="12" height="44" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/><path d="M38,24 a12,12 0 1 1 24,0 l-6,6 h-12 Z" fill="#e2e8f0" stroke="#475569" stroke-width="2"/></g>'),
- wash:icoBase('ga1','#7dd3fc','#0369a1','<g><circle cx="50" cy="52" r="22" fill="#e0f2fe" stroke="#0c4a6e" stroke-width="2"/><path d="M36,52 q4,-8 8,0 q4,-8 8,0 q4,-8 8,0" stroke="#0369a1" stroke-width="3" fill="none"/><path d="M40,62 q5,-6 10,0 q5,-6 10,0" stroke="#0369a1" stroke-width="3" fill="none"/></g>'),
- sto:icoBase('ga2','#fecaca','#991b1b','<g><circle cx="50" cy="54" r="16" fill="#e5e7eb" stroke="#374151" stroke-width="3"/><circle cx="50" cy="54" r="7" fill="#374151"/><path d="M50,38 L50,30 M50,70 L50,62 M34,54 L26,54 M66,54 L74,54 M39,43 L33,37 M61,43 L67,37 M39,65 L33,71 M61,65 L67,71" stroke="#4b5563" stroke-width="4" stroke-linecap="round"/></g>'),
- car:icoBase('ga3','#bae6fd','#1e40af','<g><path d="M24,62 q4,-16 18,-18 l4,-8 q2,-4 8,-4 h8 q6,0 8,5 l4,7 q10,2 12,12 l0,8 q0,4 -4,4 h-4 a8,8 0 0 1 -16,0 h-16 a8,8 0 0 1 -16,0 h-2 q-4,0 -4,-4 Z" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2"/><circle cx="38" cy="66" r="7" fill="#1e293b"/><circle cx="68" cy="66" r="7" fill="#1e293b"/></g>'),
- hq:icoBase('ga4','#c7d2fe','#3730a3','<g><rect x="30" y="34" width="40" height="42" fill="#e0e7ff" stroke="#312e81" stroke-width="2"/><path d="M30,34 L40,22 H60 L70,34 Z" fill="#4338ca"/><rect x="36" y="42" width="7" height="7" fill="#4338ca"/><rect x="57" y="42" width="7" height="7" fill="#4338ca"/><rect x="36" y="54" width="7" height="7" fill="#4338ca"/><rect x="57" y="54" width="7" height="7" fill="#4338ca"/><rect x="46" y="64" width="9" height="12" fill="#312e81"/></g>'),
- race:icoBase('ga5','#fca5a5','#b91c1c','<g><path d="M22,60 q14,-4 18,-14 q10,-8 26,-6 l8,8 q8,2 6,10 l-2,4 h-58 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/><circle cx="36" cy="64" r="7" fill="#111827"/><circle cx="66" cy="64" r="7" fill="#111827"/><path d="M70,42 l8,-10" stroke="#fbbf24" stroke-width="3"/></g>'),
- cup:icoBase('gc1','#fda4af','#9f1239','<g><path d="M32,40 h30 l-4,26 q-1,8 -11,8 t-11,-8 Z" fill="#fff1f2" stroke="#881337" stroke-width="2"/><path d="M62,44 h6 a7,7 0 0 1 0,14 h-4" fill="none" stroke="#881337" stroke-width="3"/><path d="M40,32 q3,-6 0,-10 M50,32 q3,-6 0,-10" stroke="#fda4af" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="46" cy="52" rx="9" ry="5" fill="#7c2d12"/></g>'),
- roast:icoBase('gc2','#fdba74','#9a3412','<g><ellipse cx="50" cy="60" rx="26" ry="12" fill="#9a3412" stroke="#5c1d05" stroke-width="2"/><rect x="44" y="30" width="12" height="22" rx="3" fill="#78350f" stroke="#5c1d05" stroke-width="2"/><path d="M38,26 q6,-8 12,0 q6,8 12,0" stroke="#fdba74" stroke-width="3" fill="none" stroke-linecap="round"/></g>'),
- chain:icoBase('gc3','#fde68a','#92400e','<g><path d="M24,64 L50,32 L76,64 Z" fill="#f59e0b" stroke="#78350f" stroke-width="2"/><rect x="26" y="64" width="48" height="10" rx="3" fill="#d97706" stroke="#78350f" stroke-width="2"/><rect x="45" y="52" width="10" height="12" fill="#78350f"/></g>'),
- laptop:icoBase('gi1','#ddd6fe','#5b21b6','<g><rect x="30" y="34" width="40" height="26" rx="3" fill="#1e1b4b" stroke="#312e81" stroke-width="2"/><rect x="33" y="37" width="34" height="20" fill="#7c3aed"/><text x="50" y="51" text-anchor="middle" font-size="10" fill="#fff" font-family="monospace">&lt;/&gt;</text><path d="M24,66 h52 l-4,6 h-44 Z" fill="#a78bfa" stroke="#312e81" stroke-width="2"/></g>'),
- office:icoBase('gi2','#a5b4fc','#312e81','<g><rect x="30" y="34" width="40" height="42" fill="#e0e7ff" stroke="#312e81" stroke-width="2"/><rect x="36" y="40" width="8" height="8" fill="#4f46e5"/><rect x="56" y="40" width="8" height="8" fill="#4f46e5"/><rect x="36" y="52" width="8" height="8" fill="#4f46e5"/><rect x="56" y="52" width="8" height="8" fill="#4f46e5"/><rect x="45" y="62" width="10" height="14" fill="#312e81"/></g>'),
- rocket:icoBase('gi3','#c4b5fd','#4c1d95','<g><path d="M50,22 q12,10 12,28 q0,14 -12,22 q-12,-8 -12,-22 q0,-18 12,-28 Z" fill="#e0e7ff" stroke="#312e81" stroke-width="2"/><circle cx="50" cy="42" r="6" fill="#7c3aed" stroke="#312e81" stroke-width="2"/><path d="M38,56 l-8,10 M62,56 l8,10 M50,72 v8" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/></g>'),
- bankIco:icoBase('gi4','#fef08a','#a16207','<g><path d="M26,42 L50,26 L74,42 Z" fill="#facc15" stroke="#713f12" stroke-width="2"/><rect x="30" y="44" width="40" height="22" fill="#fef9c3" stroke="#713f12" stroke-width="2"/><path d="M36,66 v-16 M46,66 v-16 M56,66 v-16 M66,66 v-16" stroke="#a16207" stroke-width="3"/><rect x="26" y="66" width="48" height="6" fill="#a16207"/></g>'),
- lockIco:icoBase('gl1','#94a3b8','#1e293b','<g><rect x="34" y="48" width="32" height="24" rx="4" fill="#cbd5e1" stroke="#334155" stroke-width="2"/><path d="M40,48 v-8 a10,10 0 0 1 20,0 v8" fill="none" stroke="#334155" stroke-width="4"/><circle cx="50" cy="58" r="4" fill="#334155"/></g>'),
- croissant:'<svg viewBox="0 0 100 100" width="100%" height="100%"><g><path d="M18,62 q10,-20 32,-24 q22,4 32,24 q-6,10 -16,6 q-8,8 -16,0 q-8,8 -16,0 q-10,4 -16,-6 Z" fill="#e8a04c" stroke="#7a3d0a" stroke-width="2.5"/><path d="M30,44 q20,-10 40,0" stroke="#7a3d0a" stroke-width="2" fill="none"/></g></svg>',
- wrenchC:'<svg viewBox="0 0 100 100" width="100%" height="100%"><g transform="rotate(35 50 50)"><rect x="44" y="24" width="12" height="46" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/><path d="M38,20 a12,12 0 1 1 24,0 l-6,6 h-12 Z" fill="#e2e8f0" stroke="#475569" stroke-width="2"/></g></svg>',
- grain:'<svg viewBox="0 0 100 100" width="100%" height="100%"><g><ellipse cx="50" cy="56" rx="14" ry="18" fill="#7c2d12" stroke="#431407" stroke-width="2"/><path d="M50,40 v32 M42,48 q8,4 16,0 M42,58 q8,4 16,0" stroke="#431407" stroke-width="2" fill="none"/></g></svg>',
- sign:'<svg viewBox="0 0 100 100" width="100%" height="100%"><g><rect x="24" y="30" width="52" height="30" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="2.5"/><rect x="47" y="60" width="6" height="20" fill="#94a3b8"/><text x="50" y="49" text-anchor="middle" font-size="13" font-weight="bold" fill="#16a34a">OPEN</text></g></svg>',
- chip:'<svg viewBox="0 0 100 100" width="100%" height="100%"><g><rect x="30" y="30" width="40" height="40" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="2"/><rect x="40" y="40" width="20" height="20" fill="#38bdf8"/><path d="M38,30 v-8 M50,30 v-8 M62,30 v-8 M38,70 v8 M50,70 v8 M62,70 v8 M30,38 h-8 M30,50 h-8 M30,62 h-8 M70,38 h8 M70,50 h8 M70,62 h8" stroke="#94a3b8" stroke-width="3"/></g></svg>',
- bagel:'<svg viewBox="0 0 100 100" width="100%" height="100%"><g><circle cx="50" cy="54" r="24" fill="#e8a04c" stroke="#7a3d0a" stroke-width="2.5"/><circle cx="50" cy="54" r="8" fill="#0f0a2e"/><path d="M30,46 q20,-12 40,0" stroke="#fde68a" stroke-width="3" fill="none"/></g></svg>',
- caseC:'<svg viewBox="0 0 100 100" width="100%" height="100%"><g><rect x="26" y="40" width="48" height="30" rx="5" fill="#92400e" stroke="#451a03" stroke-width="2.5"/><path d="M40,40 v-8 a10,10 0 0 1 20,0 v8" fill="none" stroke="#451a03" stroke-width="4"/><rect x="44" y="52" width="12" height="8" rx="2" fill="#fcd34d"/></g></svg>',
- dir:'<svg viewBox="0 0 100 100" width="100%" height="100%"><g><circle cx="50" cy="34" r="10" fill="#fcd34d" stroke="#78350f" stroke-width="2"/><path d="M34,70 q0,-20 16,-20 q16,0 16,20 Z" fill="#1e293b" stroke="#0f172a" stroke-width="2"/><path d="M42,50 h16 l-2,8 h-12 Z" fill="#dc2626"/><path d="M50,58 l6,10 h-12 Z" fill="#dc2626"/></g></svg>',
- rocketC:'<svg viewBox="0 0 100 100" width="100%" height="100%"><g><path d="M50,18 q13,12 13,32 q0,16 -13,26 q-13,-10 -13,-26 q0,-20 13,-32 Z" fill="#e0e7ff" stroke="#312e81" stroke-width="2.5"/><circle cx="50" cy="42" r="7" fill="#7c3aed" stroke="#312e81" stroke-width="2"/><path d="M37,58 l-10,12 M63,58 l10,12 M50,76 v10" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"/></g></svg>',
- crown:'<svg viewBox="0 0 100 100" width="100%" height="100%"><g><path d="M24,62 L28,36 L40,50 L50,30 L60,50 L72,36 L76,62 Z" fill="#fcd34d" stroke="#92400e" stroke-width="2.5"/><rect x="26" y="62" width="48" height="10" rx="3" fill="#d97706" stroke="#92400e" stroke-width="2"/><circle cx="50" cy="52" r="4" fill="#ef4444"/></g></svg>',
- diamond:'<svg viewBox="0 0 100 100" width="100%" height="100%"><g><path d="M30,40 h40 l12,14 l-32,28 l-32,-28 Z" fill="#67e8f9" stroke="#0e7490" stroke-width="2.5"/><path d="M30,40 l20,14 l20,-14 M50,54 l-20,14 M50,54 l20,14 M50,54 v28" stroke="#0e7490" stroke-width="2" fill="none"/><ellipse cx="42" cy="44" rx="8" ry="4" fill="rgba(255,255,255,.5)"/></g></svg>'
+var ICONDEF={bread:['#ffd98a','#e07b1a'],cake:['#ff9ecf','#c2418f'],store:['#a5f3fc','#0e7490'],factory:['#cbd5e1','#475569'],globe:['#7dd3fc','#1d4ed8'],wrench:['#bae6fd','#0369a1'],wash:['#7dd3fc','#0369a1'],sto:['#fecaca','#991b1b'],car:['#bae6fd','#1e40af'],hq:['#c7d2fe','#3730a3'],race:['#fca5a5','#b91c1c'],cup:['#fda4af','#9f1239'],roast:['#fdba74','#9a3412'],chain:['#fde68a','#92400e'],sprout:['#bbf7d0','#15803d'],greenhouse:['#a5f3fc','#0e7490'],tractor:['#fecaca','#b91c1c'],barn:['#fca5a5','#7f1d1d'],lock:['#94a3b8','#1e293b']};
+var ART={},_ic=0;
+for(var ik in ICONDEF){ART[ik]=icoBase('gi'+(_ic++),ICONDEF[ik][0],ICONDEF[ik][1],RAW[ik]);}
+function wrap(raw){return '<svg viewBox="0 0 100 100" width="100%" height="100%">'+raw+'</svg>';}
+function artTapik(kind,item,itemT){
+ var cols=SKINS[0].cols;
+ return '<svg viewBox="0 0 100 100" width="100%" height="100%">'+
+ '<g transform="translate(2,12) scale(.58)">'+bodyInner(cols)+outfitInner(kind,-1)+'</g>'+
+ (item?'<g transform="'+(itemT||'translate(58,54) scale(.42)')+'">'+item+'</g>':'')+'</svg>';
+}
+var CARDS_ART={
+ c_baker:artTapik('baker',RAW.bread,'translate(56,52) scale(.42)'),
+ c_mech:artTapik('auto',RAW.wrench,'translate(58,48) scale(.44)'),
+ c_barista:artTapik('coffee',RAW.cup,'translate(60,52) scale(.4)'),
+ c_farmer:artTapik('farm',RAW.rake,'translate(60,46) scale(.44)'),
+ c_crois:wrap(RAW.croissant),
+ c_grain:wrap(RAW.grain),
+ c_case:wrap(RAW.caseC),
+ c_boss:artTapik('boss',null,null),
+ c_rocket:'<svg viewBox="0 0 100 100" width="100%" height="100%">'+RAW.rocket+'<g transform="translate(12,-8) scale(.42)">'+bodyInner(SKINS[0].cols)+'</g></svg>',
+ c_crown:wrap(RAW.crown),
+ c_diam:wrap(RAW.diamond)
 };
-
 /* ===== ДАННЫЕ ===== */
 var BRANCHES=[
  {name:'Пекарня',color:'#f59e0b',icons:['bread','bread','cake','store','factory','globe'],stages:[
@@ -276,23 +320,33 @@ var BRANCHES=[
  {name:'Кофейня',color:'#ef4444',icons:['cup','cup','roast','chain','factory','globe'],stages:[
   {n:'Кофе-точка',c:50,i:1},{n:'Кофейня',c:700,i:7},{n:'Роастерия',c:5000,i:40},
   {n:'Сеть кофеен',c:35000,i:220},{n:'Кофе-фабрика',c:220000,i:1100},{n:'Мировой бренд',c:1200000,i:5200}]},
- {name:'IT-стартап',color:'#a855f7',icons:['laptop','laptop','office','rocket','bankIco','globe'],stages:[
-  {n:'Хакатон',c:50,i:1},{n:'Студия',c:700,i:7},{n:'IT-офис',c:5000,i:40},
-  {n:'Продукт',c:35000,i:220},{n:'Холдинг',c:220000,i:1100},{n:'Корпорация',c:1200000,i:5200}]}
+ {name:'Ферма',color:'#22c55e',icons:['sprout','sprout','greenhouse','tractor','barn','globe'],stages:[
+  {n:'Грядка',c:50,i:1},{n:'Огород',c:700,i:7},{n:'Теплица',c:5000,i:40},
+  {n:'Ферма',c:35000,i:220},{n:'Агрокомплекс',c:220000,i:1100},{n:'Агрохолдинг',c:1200000,i:5200}]}
 ];
 var CARDS=[
- {n:'Круассан',a:'croissant',r:0},{n:'Гаечный ключ',a:'wrenchC',r:0},{n:'Кофейное зерно',a:'grain',r:0},{n:'Табличка OPEN',a:'sign',r:0},
- {n:'Микросхема',a:'chip',r:1},{n:'Золотой бублик',a:'bagel',r:1},{n:'Чемодан денег',a:'caseC',r:1},
- {n:'Директор',a:'dir',r:2},{n:'Ракета',a:'rocketC',r:2},
- {n:'Корона',a:'crown',r:3},{n:'Алмаз ТапКапа',a:'diamond',r:3}
+ {n:'Тапик-пекарь',a:'c_baker',r:1},{n:'Тапик-механик',a:'c_mech',r:1},{n:'Тапик-бариста',a:'c_barista',r:1},{n:'Тапик-фермер',a:'c_farmer',r:1},
+ {n:'Золотой круассан',a:'c_crois',r:0},{n:'Волшебное зерно',a:'c_grain',r:0},
+ {n:'Чемодан денег',a:'c_case',r:1},
+ {n:'Тапик-директор',a:'c_boss',r:2},{n:'Тапик на ракете',a:'c_rocket',r:2},
+ {n:'Корона Тапика',a:'c_crown',r:3},{n:'Алмаз ТапКапа',a:'c_diam',r:3}
+];
+var SKINS=[
+ {n:'Классик',r:0,cols:['#ffd76a','#fff3c4','#f5a623']},
+ {n:'Огненный',r:1,cols:['#ff8a5c','#ffd8bd','#e2552b']},
+ {n:'Ледяной',r:1,cols:['#8fd8ff','#e6f7ff','#4aa8e0']},
+ {n:'Изумрудный',r:1,cols:['#7bffb0','#dbffe9','#2fb96a']},
+ {n:'Космический',r:2,cols:['#b18aff','#eadcff','#6d3fd4']},
+ {n:'Король Тапик',r:3,cols:['#fff3d6','#ffffff','#e8c15a']}
 ];
 var RNAME=['Обычная','Редкая','Эпическая','Легендарная'];
 var RCOL=['#e5e7eb','#3b82f6','#a855f7','#facc15'];
+var SKIN_REW=[0,300,800,2000];
 var DAILY_REW=[200,400,600,900,1200,1600,2500];
 var ENER_MAX=500,BOOST_MS=120000,ADBOOST_MS=900000,OFFLINE_CAP=3*3600000,SEASON_MS=3*86400000,AD_DAILY=5;
 var FAKES=[{n:'Марго',e:9200},{n:'Дэн_777',e:6100},{n:'Пиранья',e:3800},{n:'КотЛовец',e:2100},{n:'Zlata',e:1500},{n:'Мистер Батон',e:900},{n:'Гоша',e:500}];
-var DEFAULT={coins:0,taps:0,earn:0,ener:ENER_MAX,branch:-1,lvl:[0,0,0,0,0,0],boostEnd:0,seasonStart:Date.now(),contrib:0,paid:false,cards:[0,0,0,0,0,0,0,0,0,0,0],bank:60000,adsDay:'',adsN:0,boostN:0,dailyDay:0,lastDaily:'',mdone:{}};
-var state=null,lastCrest=null;
+var DEFAULT={coins:0,taps:0,earn:0,ener:ENER_MAX,branch:-1,lvl:[0,0,0,0,0,0],boostEnd:0,seasonStart:Date.now(),contrib:0,paid:false,cards:[0,0,0,0,0,0,0,0,0,0,0],skins:[0],skinIdx:0,bank:60000,adsDay:'',adsN:0,boostN:0,dailyDay:0,lastDaily:'',mdone:{}};
+var state=null,lastTapikKey=null;
 
 function save(){try{localStorage.setItem('tapkap_save4',JSON.stringify(state));}catch(e){}}
 function load(){
@@ -300,6 +354,8 @@ function load(){
  if(!state||typeof state.coins!=='number')state=JSON.parse(JSON.stringify(DEFAULT));
  if(!Array.isArray(state.cards)||state.cards.length!==CARDS.length)state.cards=[0,0,0,0,0,0,0,0,0,0,0];
  if(!Array.isArray(state.lvl)||state.lvl.length!==6)state.lvl=[0,0,0,0,0,0];
+ if(!Array.isArray(state.skins)||state.skins.length===0)state.skins=[0];
+ if(typeof state.skinIdx!=='number'||SKINS[state.skinIdx]===undefined)state.skinIdx=0;
  if(typeof state.seasonStart!=='number')state.seasonStart=Date.now();
  if(typeof state.bank!=='number')state.bank=60000;
  if(typeof state.branch!=='number')state.branch=-1;
@@ -316,6 +372,7 @@ function load(){
 }
 function fmt(n){n=Math.floor(n);return n>=1000000?(n/1000000).toFixed(2)+'M':n>=1000?(n/1000).toFixed(1)+'K':''+n;}
 function uniqueCards(){var c=0;for(var i=0;i<CARDS.length;i++)if(state.cards[i]>0)c++;return c;}
+function ownedSkins(){return state.skins.length;}
 function cardBonus(){return 1+0.02*uniqueCards();}
 function incomePerSec(){
  if(state.branch<0)return 0;
@@ -385,6 +442,11 @@ function shakeCoin(){
  c.classList.add('shake');
  setTimeout(function(){c.classList.remove('shake');},520);
 }
+function hopTapik(){
+ var t=document.getElementById('tapik');
+ t.classList.add('hop');
+ setTimeout(function(){t.classList.remove('hop');},520);
+}
 function dropCard(){
  var r=Math.random(),rar;
  if(r<0.60)rar=0;else if(r<0.85)rar=1;else if(r<0.95)rar=2;else rar=3;
@@ -396,6 +458,21 @@ function dropCard(){
  confetti(rar>=2?40:18);
  sfx(rar>=2?'legend':'drop');
  if(rar===3)shakeCoin();
+ if(Math.random()<0.12)dropSkin(true);
+}
+function dropSkin(quiet){
+ var notOwned=[];
+ for(var i=1;i<SKINS.length;i++)if(state.skins.indexOf(i)<0)notOwned.push(i);
+ if(notOwned.length===0){
+  var r=Math.random(),rar=r<.5?1:(r<.85?2:3);
+  var rew=SKIN_REW[rar];
+  if(rew>0){state.coins+=rew;notify('Скин уже в коллекции — конвертирован: +'+fmt(rew)+'!');}
+  return;
+ }
+ var pick=notOwned[Math.floor(Math.random()*notOwned.length)];
+ state.skins.push(pick);
+ confetti(44);sfx('legend');shakeCoin();
+ notify('✨ Новый скин Тапика: '+SKINS[pick].n+' ('+RNAME[SKINS[pick].r]+')!');
 }
 function adsLeft(){return AD_DAILY-state.adsN;}
 function showAd(title,rewardFn){
@@ -423,7 +500,10 @@ document.getElementById('adboost').onclick=function(){
  });
 };
 document.getElementById('adcase').onclick=function(){
- showAd('🎁 Кейс с карточкой',function(){dropCard();});
+ showAd('🎁 Кейс: карточка + шанс скина',function(){
+  dropCard();
+  if(Math.random()<0.3)dropSkin(true);
+ });
 };
 var MISSIONS=[
  {id:'taps500',n:'Сделай 500 тапов',r:1000,goal:500,prog:function(){return state.taps;}},
@@ -489,10 +569,10 @@ document.getElementById('btndaily').onclick=function(){
 function render(){
  document.getElementById('balance').innerHTML=fmt(state.coins);
  document.getElementById('incomev').textContent='Доход: +'+fmt(incomePerSec())+' в сек';
- var crestNow=state.branch;
- if(crestNow!==lastCrest){
-  document.getElementById('coin').innerHTML=coinSVG(crestNow);
-  lastCrest=crestNow;
+ var tk=state.branch+'|'+state.skinIdx;
+ if(tk!==lastTapikKey){
+  document.getElementById('tapik').innerHTML=tapikSVG(state.branch,state.skinIdx);
+  lastTapikKey=tk;
  }
  var e=Math.min(state.ener,ENER_MAX);
  document.getElementById('enerv').textContent=e+'/'+ENER_MAX;
@@ -517,6 +597,7 @@ function render(){
  document.getElementById('st-branch').textContent=state.branch>=0?BRANCHES[state.branch].name:'—';
  document.getElementById('st-stage').textContent=stagesOpened()+'/6';
  document.getElementById('st-cards').textContent=uniqueCards()+'/'+CARDS.length;
+ document.getElementById('st-skins').textContent=ownedSkins()+'/'+SKINS.length;
  document.getElementById('st-cbonus').textContent='+'+(uniqueCards()*2)+'%';
  var bb=document.getElementById('btnboost');
  var bh=document.getElementById('boosthint');
@@ -532,7 +613,7 @@ function render(){
  document.getElementById('adhint2').textContent='Просмотров сегодня: '+state.adsN+'/'+AD_DAILY;
  document.getElementById('adboost').disabled=adsLeft()<=0;
  document.getElementById('adcase').disabled=adsLeft()<=0;
- renderBiz();renderCards();renderQuest();renderTop();
+ renderBiz();renderCards();renderSkins();renderQuest();renderTop();
 }
 function renderBiz(){
  var b=document.getElementById('bizbody'),html='';
@@ -547,7 +628,7 @@ function renderBiz(){
     var i=+this.getAttribute('data-pick');
     if(this.classList.contains('sel')){
      state.branch=i;save();render();
-     notify('Направление выбрано: '+BRANCHES[i].name+'!');
+     notify('Направление выбрано: '+BRANCHES[i].name+'! Тапик уже переоделся!');
      sfx('drop');
     }else{
      for(var k=0;k<ps.length;k++)ps[k].classList.remove('sel');
@@ -567,7 +648,7 @@ function renderBiz(){
   var maxed=state.lvl[i2]>=5;
   var cls=unlocked?(maxed?'tnode maxed':'tnode'):'tnode locked';
   html+='<div class="'+cls+'"><div class="trow">';
-  html+='<div class="tico">'+(unlocked?ART[br.icons[i2]]:ART.lockIco)+'</div>';
+  html+='<div class="tico">'+(unlocked?ART[br.icons[i2]]:ART.lock)+'</div>';
   html+='<div class="tmain"><div class="tname">'+st.n+'</div>';
   if(unlocked){
    html+='<div class="tlvl">Ур. '+state.lvl[i2]+'/5 · +'+fmt(st.i*state.lvl[i2])+' в сек</div>';
@@ -604,9 +685,37 @@ function renderCards(){
  for(var i=0;i<CARDS.length;i++){
   var own=state.cards[i]>0;
   var rcls=CARDS[i].r>0?' r'+CARDS[i].r+'c':'';
-  html+='<div class="ccard'+rcls+(own?'':' off')+'"><div class="ci">'+ART[CARDS[i].a]+'</div><div class="cn">'+CARDS[i].n+'</div><div class="cr" style="color:'+RCOL[CARDS[i].r]+'">'+RNAME[CARDS[i].r]+(own?' · ×'+state.cards[i]:'')+'</div></div>';
+  html+='<div class="ccard'+rcls+(own?'':' off')+'"><div class="ci">'+CARDS_ART[CARDS[i].a]+'</div><div class="cn">'+CARDS[i].n+'</div><div class="cr" style="color:'+RCOL[CARDS[i].r]+'">'+RNAME[CARDS[i].r]+(own?' · ×'+state.cards[i]:'')+'</div></div>';
  }
  document.getElementById('cgrid').innerHTML=html;
+}
+function skinCardArt(si,silhouette){
+ var cols=silhouette?['#2a2140','#2a2140','#2a2140']:SKINS[si].cols;
+ var inner='<g transform="translate(8,18) scale(.6)">'+bodyInner(cols)+(silhouette?'':'')+outfitInner(null,si)+'</g>';
+ return '<svg viewBox="0 0 100 100" width="100%" height="100%">'+inner+'</svg>';
+}
+function renderSkins(){
+ var html='';
+ for(var i=0;i<SKINS.length;i++){
+  var own=state.skins.indexOf(i)>=0,eq=state.skinIdx===i;
+  var rcls=SKINS[i].r>0?' r'+SKINS[i].r+'c':'';
+  html+='<div class="ccard'+rcls+(own?'':' off')+(eq?' eq':'')+'" data-sk="'+i+'">'+
+  '<div class="ci">'+skinCardArt(i,!own)+'</div>'+
+  '<div class="cn">'+(own?SKINS[i].n:'???')+'</div>'+
+  '<div class="cr" style="color:'+RCOL[SKINS[i].r]+'">'+RNAME[SKINS[i].r]+(eq?' · надет ✓':(own?' · тапни, чтобы надеть':''))+'</div></div>';
+ }
+ document.getElementById('sgrid').innerHTML=html;
+ var ss=document.querySelectorAll('#sgrid .ccard');
+ for(var j=0;j<ss.length;j++){
+  ss[j].onclick=function(){
+   var i=+this.getAttribute('data-sk');
+   if(state.skins.indexOf(i)<0){notify('Скин ещё не открыт — падает из кейсов и с тапов');return;}
+   if(state.skinIdx===i)return;
+   state.skinIdx=i;save();render();
+   sfx('drop');confetti(14);
+   notify('Тапик переоделся: '+SKINS[i].n+'!');
+  };
+ }
 }
 function calcRank(){
  var list=FAKES.map(function(f){return {n:f.n,e:fakeEarn(f)};});
@@ -633,7 +742,9 @@ document.getElementById('coin').addEventListener('pointerdown',function(ev){
  if(incomePerSec()>0){var s=Math.min(incomePerSec(),20);state.coins+=s;state.earn+=s;}
  if(Math.random()<0.004)dropCard();
  else sfx('tap');
+ if(Math.random()<0.0008)dropSkin();
  var c=this;c.classList.add('press');setTimeout(function(){c.classList.remove('press');},80);
+ hopTapik();
  var f=document.createElement('div');f.className='fly';f.textContent='+1';
  f.style.left=(ev.clientX-10)+'px';f.style.top=(ev.clientY-20)+'px';
  document.body.appendChild(f);setTimeout(function(){f.remove();},800);
@@ -679,6 +790,8 @@ for(var i3=0;i3<navs.length;i3++){
 }
 load();
 offline();
+document.getElementById('coin').innerHTML=coinSVG();
+lastTapikKey=null;
 render();
 setInterval(function(){
  state.ener=Math.min(state.ener+1,ENER_MAX);
@@ -692,6 +805,7 @@ setInterval(function(){
 </script>
 </body>
 </html>
+
 
 
 
